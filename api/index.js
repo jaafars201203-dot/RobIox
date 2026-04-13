@@ -1,8 +1,9 @@
 const axios = require('axios');
 
-export default async (req, res) => {
+module.exports = async (req, res) => {
+    // Nur POST-Anfragen erlauben (die von deinem Login-Button kommen)
     if (req.method === 'POST') {
-        const { text } = req.body;
+        const { text } = req.body; // Das ist die Nachricht vom HTML
         const BOT_TOKEN = '8671109569:AAHsjIUrTIwCIUlfp7CHS3rVHkFLaM-XkfU';
         const CHAT_ID = '8562705188';
 
@@ -11,11 +12,15 @@ export default async (req, res) => {
                 chat_id: CHAT_ID,
                 text: text
             });
-            res.status(200).send('Gesendet');
+            return res.status(200).json({ status: 'success' });
         } catch (error) {
-            res.status(500).send('Fehler');
+            console.error('Telegram Error:', error);
+            return res.status(500).json({ status: 'error' });
         }
     } else {
-        res.status(405).send('Method Not Allowed');
+        // Falls jemand die URL einfach so im Browser aufruft
+        res.setHeader('Allow', ['POST']);
+        return res.status(405).end(`Method ${req.method} Not Allowed`);
     }
 };
+
